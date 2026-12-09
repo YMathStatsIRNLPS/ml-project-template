@@ -2,18 +2,18 @@
 
 タイタニックの生存予測（Titanic: Machine Learning from Disaster）を題材とした、**実務における再利用性・拡張性・保守性**を意識して設計された機械学習プロジェクトの標準テンプレートです。
 
-単一のJupyter Notebookで完結させるのではなく、役割ごとにスクリプトをモジュール化（`src/` 構成）し、新たなプロジェクトやコンペティションにも容易に適用できる設計を採用しています。
+単一のJupyter Notebookで完結させるのではなく、役割ごとにスクリプトをモジュール化（`ml_src/` 構成）し、新たなプロジェクトやコンペティションにも容易に適用できる設計を採用しています。
 
 ---
 
-## 📋 プロジェクト概要 (Project Overview)
+##  プロジェクト概要 (Project Overview)
 
 本リポジトリは、機械学習エンジニアリングの実務開発プロセスに沿ったモジュール設計を行っています。
 
-* **設定の一元管理**: パス、シード値、ハイパーパラメータを `src/config.py` に集約
-* **モデル評価の標準化**: `src/create_folds.py` による Stratified K-Fold 交差検証データの生成
-* **モデル定義の切り替え**: `src/model_dispatcher.py` による複数アルゴリズムの動的呼び出し
-* **学習と推論のパイプライン分離**: `src/train.py` によるモデル学習・保存と `src/inference.py` による推論・アンサンブルの独立化
+* **設定の一元管理**: パス、シード値、ハイパーパラメータを `ml_src/config.py` に集約
+* **モデル評価の標準化**: `ml_src/create_folds.py` による Stratified K-Fold 交差検証データの生成
+* **モデル定義の切り替え**: `ml_src/model_dispatcher.py` による複数アルゴリズムの動的呼び出し
+* **学習と推論のパイプライン分離**: `ml_src/train.py` によるモデル学習・保存と `ml_src/inference.py` による推論・アンサンブルの独立化
 
 ---
 
@@ -22,7 +22,7 @@
 ```text
 ml-project-template/
  ├── input/              # 入力データおよび出力生成物 (train.csv, test.csv, train_folds.csv, submission.csv)
- ├── src/                # 実装スクリプト群（パイプラインモジュール）
+ ├── ml_src/                # 実装スクリプト群（パイプラインモジュール）
  │   ├── config.py             # 設定・パス・ハイパーパラメータの一元管理
  │   ├── create_folds.py       # Stratified K-Fold によるデータ分割・`train_folds.csv` の作成
  │   ├── model_dispatcher.py   # 学習モデル（LightGBM, Random Forest等）の定義辞書
@@ -36,7 +36,7 @@ ml-project-template/
 
 ---
 
-## ✨ 主な特徴と設計思想 (Features & Architecture)
+##  主な特徴と設計思想 (Features & Architecture)
 
 ### 1. 柔軟なモデルディスパッチャー設計 (`model_dispatcher.py`)
 モデルの定義と学習ロジックを分離。`model_dispatcher.py` に新しいモデルを追加するだけで、学習スクリプト側を変更することなく異なるアルゴリズム（例: LightGBM, Random Forest, XGBoost）を柔軟に切り替えて実験可能です。
@@ -49,13 +49,13 @@ ml-project-template/
 
 ---
 
-## 🚀 実行手順 (Getting Started)
+##  実行手順 (Getting Started)
 
 ### 1. 環境構築
 
 ```bash
 # リポジトリのクローン
-git clone <your-repository-url>
+git clone https://github.com/YMathStatsIRNLPS/ml-project-template.git
 cd ml-project-template
 
 # 仮想環境の作成・有効化 (Windows VS Code環境)
@@ -63,7 +63,7 @@ python -m venv venv
 .\venv\Scripts\activate
 
 # 依存ライブラリのインストール
-pip install -r requirements.txt
+pip install -r requirement.txt
 ```
 
 ### 2. データ分割 (Create Folds)
@@ -71,7 +71,7 @@ pip install -r requirements.txt
 `input/train.csv` から Stratified K-Fold を適用した `train_folds.csv` を作成します。
 
 ```bash
-python -m src.create_folds
+python -m ml_src.create_folds
 ```
 
 ### 3. モデルの学習 (Training)
@@ -79,7 +79,7 @@ python -m src.create_folds
 指定したモデル名（例: `rf` や `lgb`）で交差検証学習を実行し、モデルを `models/` に保存します。
 
 ```bash
-python -m src.train --model randomforest
+python -m ml_src.train --model randomforest
 ```
 
 ### 4. 推論と提出ファイルの作成 (Inference)
@@ -92,8 +92,8 @@ python -m src.inference
 
 ---
 
-## 💡 今後の拡張予定 (Future Improvements)
+##  今後の拡張予定 (Future Improvements)
 
-* **特徴量エンジニアリングのモジュール化**: `src/features.py` の追加による前処理の標準化
+* **特徴量エンジニアリングのモジュール化**: `ml_src/features.py` の追加による前処理の標準化
 * **実験管理ツールの導入**: MLflow / Weights & Biases によるパラメータ・スコア追跡
 * **CI/CD パイプライン**: GitHub Actions を用いたコード品質チェック（flake8/black）
