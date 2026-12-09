@@ -30,7 +30,7 @@ ml-project-template/
  │   └── inference.py          # 学習済みモデルを用いた推論および `submission.csv` の生成
  ├── models/             # 学習済みモデルの保存用フォルダ (.bin 形式)
  ├── notebooks/          # EDA（探索的データ分析）および試行錯誤用 Jupyter Notebook (.ipynb)
- ├── requirements.txt    # 依存ライブラリ一覧
+ ├── requirement.txt    # 依存ライブラリ一覧
  └── README.md           # プロジェクト説明書（本ファイル）
 ```
 
@@ -87,7 +87,7 @@ python -m ml_src.train --model randomforest
 保存された全 Fold の学習済みモデルを読み込み、テストデータに対する予測値をアンサンブルして `input/submission.csv` を出力します。
 
 ```bash
-python -m src.inference
+python -m ml_src.inference
 ```
 
 ---
