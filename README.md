@@ -17,7 +17,7 @@
 
 ---
 
-## 📁 ディレクトリ構造 (Directory Structure)
+## ディレクトリ構造 (Directory Structure)
 
 ```text
 ml-project-template/
