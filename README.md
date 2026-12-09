@@ -92,8 +92,20 @@ python -m src.inference
 
 ---
 
-##  今後の拡張予定 (Future Improvements)
+## 今後の拡張予定 (Future Improvements)
 
-* **特徴量エンジニアリングのモジュール化**: `ml_src/features.py` の追加による前処理の標準化
-* **実験管理ツールの導入**: MLflow / Weights & Biases によるパラメータ・スコア追跡
-* **CI/CD パイプライン**: GitHub Actions を用いたコード品質チェック（flake8/black）
+現在はベースとなるテーブルデータ分類（Titanic）のモジュール構成を実装済み。
+2027年1月以降、以下の「エンジニアリング品質の強化」と「タスク別テンプレートの階層化」の2軸で順次拡張を行う予定。
+
+### 1. 技術・MLOps面の強化 (Engineering & MLOps)
+* **特徴量エンジニアリングのモジュール化** *(優先度：高)*: `ml_src/features.py` の追加による前処理の標準化
+* **CI/CD パイプライン** *(優先度：中)*: GitHub Actions を用いたコード品質チェック（`flake8` / `black`）の自動化
+* **実験管理ツールの導入** *(余力に応じて順次導入)*: 初期は標準ロギング・JSON保存で管理し、段階的に MLflow / Weights & Biases によるパラメータ・スコア追跡へ移行
+
+### 2. タスク別テンプレートの階層化 (Expansion Roadmap)
+実務・案件対応力を高めるため、リポジトリ全体をタスク別の階層構造へとリファクタリング・機能拡張する予定。
+
+* **`01_tabular_titanic/`**: 現在のテーブルデータ・分類パイプラインの整理（`features.py` 追加・再現性強化）
+* **`02_time_series/`（時系列解析 ver）**: SARIMA、LightGBM、移動平均ベースライン、時間軸リーク防止設計の実装
+* **`03_information_retrieval/`（情報検索 IR ver）**: 転置インデックス構築、ランキング評価指標を含む検索パイプラインの実装
+* **`04_nlp/`（自然言語処理 NLP ver）**: テキスト前処理、分類モデル、ワードクラウド可視化およびXAI（LIME等）の実装
