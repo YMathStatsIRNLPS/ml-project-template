@@ -113,7 +113,9 @@ python -m ml_src.inference
 
 ### 3. 業務自動化・Web/GUIアプリケーション群 (Automation & Web Apps)
 上記の機械学習テンプレート群とあわせ、実務の業務効率化や日常的な使いやすさを重視した実用ツール・Webアプリ群を別リポジトリ（または独立した作品群）として公開・連携する予定。
-👉 作品集リポジトリはこちら: `python-automation-and-apps`
+
+👉 **作品集リポジトリはこちら**: **[python-automation-and-apps](https://github.com/YMathStatsIRNLPS/practical-apps-portfolio)**
+
 - [ ] **AI音声処理・文字起こし自動化**: `faster-whisper` を用いた高精度な音声文字起こしおよびテキスト整形パイプライン
 - [ ] **ビジネス業務自動化**: PythonによるOutlookメールの自動作成・送信および定型データ処理の自動化ツール
 - [ ] **カスタマイズ型ポモドーロタイマー**: 作業時間・BGM・背景画像を自由に変更可能な集中支援Webアプリ
