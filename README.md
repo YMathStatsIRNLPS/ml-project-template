@@ -30,7 +30,7 @@ ml-project-template/
  │   └── inference.py          # 学習済みモデルを用いた推論および `submission.csv` の生成
  ├── models/             # 学習済みモデルの保存用フォルダ (.bin 形式)
  ├── notebooks/          # EDA（探索的データ分析）および試行錯誤用 Jupyter Notebook (.ipynb)
- ├── requirement.txt    # 依存ライブラリ一覧
+ ├── requirements.txt    # 依存ライブラリ一覧
  └── README.md           # プロジェクト説明書（本ファイル）
 ```
 
