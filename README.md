@@ -63,7 +63,7 @@ python -m venv venv
 .\venv\Scripts\activate
 
 # 依存ライブラリのインストール
-pip install -r requirement.txt
+pip install -r requirements.txt
 ```
 
 ### 2. データ分割 (Create Folds)
